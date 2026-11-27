@@ -297,9 +297,21 @@ if [ "$sayYes" == false ]; then
     fi
 fi
 
+# Docker Compose: prefer the plugin ("docker compose", always there with Docker Desktop),
+# fall back to the old standalone "docker-compose"
+if docker compose version >/dev/null 2>&1; then
+    DOCKER_COMPOSE="docker compose"
+elif command -v docker-compose >/dev/null 2>&1; then
+    DOCKER_COMPOSE="docker-compose"
+else
+    echo "ERROR: neither 'docker compose' nor 'docker-compose' found. Please install Docker Compose." >&2
+    exit 1
+fi
+echo "Use Docker Compose        : $DOCKER_COMPOSE"
+
 pushd $DOCKER_CONFIG_DIR > /dev/null
 if [[ "$DOCKER_COMPOSE_COMMAND" == "up" ]]; then
-    docker-compose -p $DOCKER_CONFIG_NAME pull
+    $DOCKER_COMPOSE -p $DOCKER_CONFIG_NAME pull
 fi
-docker-compose -p $DOCKER_CONFIG_NAME $DOCKER_COMPOSE_COMMAND $DOCKER_DETACH
+$DOCKER_COMPOSE -p $DOCKER_CONFIG_NAME $DOCKER_COMPOSE_COMMAND $DOCKER_DETACH
 popd > /dev/null
