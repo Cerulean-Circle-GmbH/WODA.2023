@@ -6,7 +6,8 @@ DOCKER_CONFIG_NAME=once
 DOCKER_DETACH=""
 DOCKER_SERVICE_NAME=once.sh
 DOCKER_CONTAINER_NAME=${DOCKER_SERVICE_NAME}_container
-DOCKER_IMAGE=donges/once:latest
+DOCKER_IMAGE=${DOCKER_IMAGE:-donges/once:latest}   # override, e.g.: DOCKER_IMAGE=donges/once:0.20-dev ./up test
+ONCE_BRANCH=${ONCE_BRANCH:-dev/WODA245}            # EAMD.ucp branch installed in the container (new installs only)
 DOCKER_ONCE_SRC_HOME=../_var_dev
 DOCKER_ONCE_VOLUME_NAME=once-development
 DOCKER_OUTER_CONFIG=../_myhome
@@ -36,6 +37,7 @@ DOCKER_CONFIG_NAME=$DOCKER_CONFIG_NAME
 DOCKER_SERVICE_NAME=$DOCKER_SERVICE_NAME
 DOCKER_CONTAINER_NAME=$DOCKER_CONTAINER_NAME
 DOCKER_IMAGE=$DOCKER_IMAGE
+ONCE_BRANCH=$ONCE_BRANCH
 DOCKER_ONCE_SRC_HOME=$DOCKER_ONCE_SRC_HOME
 DOCKER_ONCE_VOLUME_NAME=$DOCKER_ONCE_VOLUME_NAME
 DOCKER_OUTER_CONFIG=$DOCKER_OUTER_CONFIG
@@ -74,6 +76,7 @@ cat <<EOF >> $compose_file
     
     environment:
       ONCE_DOCKER_HTTP_PORT: \${DOCKER_HTTP_PORT}
+      ONCE_BRANCH: \${ONCE_BRANCH:-}
       ONCE_DOCKER_HTTPS_PORT: \${DOCKER_HTTPS_PORT}
       ONCE_DOCKER_REVERSE_PROXY_HTTP_PORT: \${DOCKER_REVERSE_PROXY_HTTP_PORT}
       ONCE_DOCKER_REVERSE_PROXY_HTTPS_PORT: \${DOCKER_REVERSE_PROXY_HTTPS_PORT}
@@ -221,6 +224,9 @@ if [ ! -d $DOCKER_CONFIG_DIR ] || [ ! -f $DOCKER_COMPOSE_FILE ]; then
 
     # Configure Docker image
     DOCKER_IMAGE=$(ask_with_default "Docker image              :" "$DOCKER_IMAGE")
+
+    # EAMD.ucp branch oosh checks out on a new installation
+    ONCE_BRANCH=$(ask_with_default "EAMD.ucp branch           :" "$ONCE_BRANCH")
 
 	# Evaluate source path (on Windows only provide "volume")
 	OS_TEST=`echo $OS | grep -i win`

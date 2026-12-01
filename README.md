@@ -14,6 +14,7 @@ And the commands are in the ```PATH```.
 * You know where your ssh keys are (ideally they are in your {homedir}/.ssh)
 * You have a working Github.com account with your ssh public key added
 * You have a working bitbucket.org account with your ssh public key added
+  (Git over SSH to Bitbucket uses the host `ssh.bitbucket.org` since November 2026; `donges/once` 0.19 and later handle that)
 
 ## Install
 ```
@@ -23,6 +24,43 @@ cd WODA.2023
 ```
 
 The first starting might take a while to install everything. Do not "detach" at the first time!
+
+## Docker image
+
+WODA.2023 runs the ONCE server image **`donges/once`** from Docker Hub
+(https://hub.docker.com/r/donges/once/tags, `linux/amd64` and `linux/arm64`).
+
+WODA.2023 always uses **`donges/once:latest`** (default of `./up`). `up` pulls the image before
+it starts, so a new `latest` arrives with the next `./up`.
+
+To try a specific build (e.g. a MIMS branch build `<version>-dev`) without touching your normal
+configuration, use a separate configuration:
+```
+DOCKER_IMAGE=donges/once:0.20-dev ./up test     # config "test"; "once" stays on latest
+./down test                                     # remove it again
+```
+(`./up <name>` also asks for the *Docker image* when it creates a configuration; for an existing one edit
+`DOCKER_IMAGE=` in `_config.<name>/.env`.)
+
+The image is **built and published by the MIMS project** (repository
+[Cerulean-Circle-GmbH/MIMS](https://github.com/Cerulean-Circle-GmbH/MIMS), `Tutorial.md` →
+*Docker image `donges/once`*): every merge to MIMS `dev` builds both platforms and updates `latest`.
+If an installation inside the container fails (e.g. a clone from Bitbucket), the fix belongs
+in oosh (`Cerulean-Circle-GmbH/once.sh`, branch `main`) and reaches WODA.2023 with the next image.
+
+## EAMD.ucp branch
+
+On a **new installation** oosh inside the container clones EAMD.ucp (Bitbucket) and checks out
+the branch given by **`ONCE_BRANCH`** — default **`dev/WODA245`**.
+
+* `./up <name>` asks for the *EAMD.ucp branch* when it creates the configuration, or preset it:
+  ```
+  ONCE_BRANCH=dev/WODA245-v2 ./up v2
+  ```
+* It is stored as `ONCE_BRANCH=` in `_config.<name>/.env` and passed into the container as environment variable.
+* An **existing** installation keeps its branch (saved by oosh in the scenario's `.once`); to switch,
+  check out the branch in `_var_dev/EAMD.ucp` or start with a fresh `_var_dev`.
+* Needs oosh with `ONCE_BRANCH` support (`once.sh` PR #19); older oosh ignores it.
 
 ## Commands
 
