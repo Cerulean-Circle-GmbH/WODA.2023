@@ -54,6 +54,20 @@ updates `next`; after it has been tested here, MIMS promotes it to `latest`.
 If an installation inside the container fails (e.g. a clone from Bitbucket), the fix belongs
 in oosh (`Cerulean-Circle-GmbH/once.sh`, branch `main`) and reaches WODA.2023 with the next image.
 
+## EAMD.ucp branch
+
+On a **new installation** oosh inside the container clones EAMD.ucp (Bitbucket) and checks out
+the branch given by **`ONCE_BRANCH`** — default **`dev/WODA245`**.
+
+* `./up <name>` asks for the *EAMD.ucp branch* when it creates the configuration, or preset it:
+  ```
+  ONCE_BRANCH=dev/WODA245-v2 ./up v2
+  ```
+* It is stored as `ONCE_BRANCH=` in `_config.<name>/.env` and passed into the container as environment variable.
+* An **existing** installation keeps its branch (saved by oosh in the scenario's `.once`); to switch,
+  check out the branch in `_var_dev/EAMD.ucp` or start with a fresh `_var_dev`.
+* Needs oosh with `ONCE_BRANCH` support (`once.sh` PR #19); older oosh ignores it.
+
 ## Commands
 
 The following commands work:
