@@ -30,27 +30,21 @@ The first starting might take a while to install everything. Do not "detach" at 
 WODA.2023 runs the ONCE server image **`donges/once`** from Docker Hub
 (https://hub.docker.com/r/donges/once/tags, `linux/amd64` and `linux/arm64`).
 
-| Tag | Use it for |
-|---|---|
-| `latest` (default) | normal work |
-| `next` | release candidate — test a new image before it becomes `latest` |
-| `<version>-dev`, e.g. `0.19-dev` | a specific build |
+WODA.2023 always uses **`donges/once:latest`** (default of `./up`). `up` pulls the image before
+it starts, so a new `latest` arrives with the next `./up`.
 
-The image is chosen per configuration (`_config.<name>/`):
-
-* **New configuration:** `./up <name>` asks for the *Docker image*; the default is `donges/once:latest`,
-  or whatever `DOCKER_IMAGE` is set to:
-  ```
-  DOCKER_IMAGE=donges/once:next ./up next     # a separate "next" config, leaves "once" untouched
-  ```
-* **Existing configuration:** edit `DOCKER_IMAGE=` in `_config.<name>/.env`, then `./up <name>`
-  (`up` always pulls the image first).
-* Back to normal: `./down next` and keep using `./up` (config `once`, `latest`).
+To try a specific build (e.g. a MIMS branch build `<version>-dev`) without touching your normal
+configuration, use a separate configuration:
+```
+DOCKER_IMAGE=donges/once:0.20-dev ./up test     # config "test"; "once" stays on latest
+./down test                                     # remove it again
+```
+(`./up <name>` also asks for the *Docker image* when it creates a configuration; for an existing one edit
+`DOCKER_IMAGE=` in `_config.<name>/.env`.)
 
 The image is **built and published by the MIMS project** (repository
 [Cerulean-Circle-GmbH/MIMS](https://github.com/Cerulean-Circle-GmbH/MIMS), `Tutorial.md` →
-*Docker image `donges/once`*). In short: a merge to MIMS `dev` builds both platforms and
-updates `next`; after it has been tested here, MIMS promotes it to `latest`.
+*Docker image `donges/once`*): every merge to MIMS `dev` builds both platforms and updates `latest`.
 If an installation inside the container fails (e.g. a clone from Bitbucket), the fix belongs
 in oosh (`Cerulean-Circle-GmbH/once.sh`, branch `main`) and reaches WODA.2023 with the next image.
 
