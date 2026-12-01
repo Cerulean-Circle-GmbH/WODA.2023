@@ -14,6 +14,7 @@ And the commands are in the ```PATH```.
 * You know where your ssh keys are (ideally they are in your {homedir}/.ssh)
 * You have a working Github.com account with your ssh public key added
 * You have a working bitbucket.org account with your ssh public key added
+  (Git over SSH to Bitbucket uses the host `ssh.bitbucket.org` since November 2026; `donges/once` 0.19 and later handle that)
 
 ## Install
 ```
@@ -23,6 +24,35 @@ cd WODA.2023
 ```
 
 The first starting might take a while to install everything. Do not "detach" at the first time!
+
+## Docker image
+
+WODA.2023 runs the ONCE server image **`donges/once`** from Docker Hub
+(https://hub.docker.com/r/donges/once/tags, `linux/amd64` and `linux/arm64`).
+
+| Tag | Use it for |
+|---|---|
+| `latest` (default) | normal work |
+| `next` | release candidate — test a new image before it becomes `latest` |
+| `<version>-dev`, e.g. `0.19-dev` | a specific build |
+
+The image is chosen per configuration (`_config.<name>/`):
+
+* **New configuration:** `./up <name>` asks for the *Docker image*; the default is `donges/once:latest`,
+  or whatever `DOCKER_IMAGE` is set to:
+  ```
+  DOCKER_IMAGE=donges/once:next ./up next     # a separate "next" config, leaves "once" untouched
+  ```
+* **Existing configuration:** edit `DOCKER_IMAGE=` in `_config.<name>/.env`, then `./up <name>`
+  (`up` always pulls the image first).
+* Back to normal: `./down next` and keep using `./up` (config `once`, `latest`).
+
+The image is **built and published by the MIMS project** (repository
+[Cerulean-Circle-GmbH/MIMS](https://github.com/Cerulean-Circle-GmbH/MIMS), `Tutorial.md` →
+*Docker image `donges/once`*). In short: a merge to MIMS `dev` builds both platforms and
+updates `next`; after it has been tested here, MIMS promotes it to `latest`.
+If an installation inside the container fails (e.g. a clone from Bitbucket), the fix belongs
+in oosh (`Cerulean-Circle-GmbH/once.sh`, branch `main`) and reaches WODA.2023 with the next image.
 
 ## Commands
 

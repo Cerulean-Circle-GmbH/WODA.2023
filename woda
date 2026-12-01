@@ -6,7 +6,7 @@ DOCKER_CONFIG_NAME=once
 DOCKER_DETACH=""
 DOCKER_SERVICE_NAME=once.sh
 DOCKER_CONTAINER_NAME=${DOCKER_SERVICE_NAME}_container
-DOCKER_IMAGE=donges/once:latest
+DOCKER_IMAGE=${DOCKER_IMAGE:-donges/once:latest}   # override, e.g.: DOCKER_IMAGE=donges/once:next ./up next
 DOCKER_ONCE_SRC_HOME=../_var_dev
 DOCKER_ONCE_VOLUME_NAME=once-development
 DOCKER_OUTER_CONFIG=../_myhome
