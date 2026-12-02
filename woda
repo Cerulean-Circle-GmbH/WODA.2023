@@ -6,7 +6,7 @@ DOCKER_CONFIG_NAME=once
 DOCKER_DETACH=""
 DOCKER_SERVICE_NAME=once.sh
 DOCKER_CONTAINER_NAME=${DOCKER_SERVICE_NAME}_container
-DOCKER_IMAGE=${DOCKER_IMAGE:-donges/once:0.19-dev}   # pinned: last image that installs WODA.2023 (latest = 0.21 is broken); override, e.g.: DOCKER_IMAGE=donges/once:latest ./up test
+DOCKER_IMAGE=${DOCKER_IMAGE:-donges/once:0.18-dev}   # pinned: last image that installs WODA.2023 (0.19-dev..0.21 are broken); override, e.g.: DOCKER_IMAGE=donges/once:latest ./up test
 ONCE_BRANCH=${ONCE_BRANCH:-dev/WODA245}            # EAMD.ucp branch installed in the container (new installs only)
 DOCKER_ONCE_SRC_HOME=../_var_dev
 DOCKER_ONCE_VOLUME_NAME=once-development
