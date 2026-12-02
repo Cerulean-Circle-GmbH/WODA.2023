@@ -30,13 +30,14 @@ The first starting might take a while to install everything. Do not "detach" at 
 WODA.2023 runs the ONCE server image **`donges/once`** from Docker Hub
 (https://hub.docker.com/r/donges/once/tags, `linux/amd64` and `linux/arm64`).
 
-WODA.2023 always uses **`donges/once:latest`** (default of `./up`). `up` pulls the image before
-it starts, so a new `latest` arrives with the next `./up`.
+WODA.2023 uses **`donges/once:0.19-dev`** (default of `./up`, set in `woda`). It is pinned because
+`latest` (0.21) does not clone EAMD.ucp into `_var_dev`. Back to `latest` once a fixed image is verified.
+`up` pulls the image before it starts.
 
 To try a specific build (e.g. a MIMS branch build `<version>-dev`) without touching your normal
 configuration, use a separate configuration:
 ```
-DOCKER_IMAGE=donges/once:0.20-dev ./up test     # config "test"; "once" stays on latest
+DOCKER_IMAGE=donges/once:latest ./up test       # config "test"; "once" stays on 0.19-dev
 ./down test                                     # remove it again
 ```
 (`./up <name>` also asks for the *Docker image* when it creates a configuration; for an existing one edit
