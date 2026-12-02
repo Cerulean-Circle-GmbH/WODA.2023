@@ -37,7 +37,7 @@ WODA.2023 uses **`donges/once:0.18-dev`** (default of `./up`, set in `woda`). It
 To try a specific build (e.g. a MIMS branch build `<version>-dev`) without touching your normal
 configuration, use a separate configuration:
 ```
-DOCKER_IMAGE=donges/once:latest ./up test       # config "test"; "once" stays on 0.19-dev
+DOCKER_IMAGE=donges/once:latest ./up test       # config "test"; "once" stays on 0.18-dev
 ./down test                                     # remove it again
 ```
 (`./up <name>` also asks for the *Docker image* when it creates a configuration; for an existing one edit
